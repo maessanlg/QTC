@@ -1,0 +1,31 @@
+
+
+CC := gcc
+STD := -std=c17
+
+SRC := src/libsrc/
+INC := includes/
+LIB := lib/lib/
+OBJ := obj/
+
+PFLAGS := -I$(INC)
+CFLAGS := -Wall -O2 -fPIC
+LFLAGS := -shared
+
+objects = filtrage.o pixmap.o compression.o qtree.o codec.o segmentation.o gestion.o bitstream.o
+OBJECTS = $(addprefix $(OBJ), $(objects))
+
+
+$(OBJ)%.o : $(SRC)%.c
+	$(CC) -c $(STD) $(PFLAGS) $(CFLAGS) $< -o $@
+
+# libtruc.so composé objects
+qtc : $(OBJECTS)
+	$(CC) $(LFLAGS) $^ -o $(LIB)lib$@.so
+
+
+clean:
+	rm -f $(OBJ)*.o
+
+cleanall:clean
+	rm -f $(LIB)libqtc.so

@@ -1,0 +1,30 @@
+CC := gcc
+STD := -std=c17
+
+SRC := src/progsrc/
+INC := inc/
+OBJ := obj/
+BIN := bin/
+LIB := lib/
+
+PFLAGS := -I$(INC) -I$(LIB)include
+CFLAGS := -Wall -O2
+LFLAGS := -lm -Wl,-rpath,$(LIB)lib -L$(LIB)lib -lqtc -lm
+
+OBJECTS := $(addprefix $(OBJ), main.o)
+EXEC := $(BIN)codec
+
+$(OBJ)%.o : $(SRC)%.c
+	$(CC) $< -c $(STD) $(PFLAGS) $(CFLAGS) -o $@
+
+$(EXEC) : $(OBJECTS)
+	$(CC) $^ $(LFLAGS) -o $@
+
+
+clean:
+	rm -f $(OBJECTS)
+cleanall:clean 
+	rm -f $(EXEC)
+
+
+
